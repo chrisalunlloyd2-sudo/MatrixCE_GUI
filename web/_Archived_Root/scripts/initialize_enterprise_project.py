@@ -11,6 +11,7 @@ GH_TOKEN_PATH = os.path.expanduser("~/.gemini/github_token.txt")
 
 def get_token():
     # Prioritize dedicated GitHub PAT
+    """Get token (function)."""
     if os.path.exists(GH_TOKEN_PATH):
         try:
             with open(GH_TOKEN_PATH, 'r') as f:
@@ -41,6 +42,10 @@ def generate_ascii_tree(path="."):
     return "\n".join(output)
 
 def generate_high_fidelity_readme(project_name, tree):
+    """Generate high fidelity readme.
+
+    Args: project_name, tree.
+    """
     template_path = os.path.expanduser("~/H2OIDE/README_TEMPLATE.md")
     if not os.path.exists(template_path):
         # Fallback inline template if file missing
@@ -69,6 +74,7 @@ def generate_high_fidelity_readme(project_name, tree):
 
 def initialize():
     # Use current directory name as project name
+    """Initialize (function)."""
     project_root = os.getcwd()
     project_name = os.path.basename(project_root)
 
