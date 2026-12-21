@@ -20,6 +20,10 @@ def prune_prompt(prompt_text, max_len=256):
     return " ".join(dense_words)[:max_len]
 
 def hash_state(prompt):
+    """Hash state.
+
+    Args: prompt.
+    """
     return hashlib.md5(prompt.encode('utf-8')).hexdigest()[:8]
 
 prompts = [
@@ -45,6 +49,10 @@ def get_environmental_penalty():
         return 0
 
 def fitness(response_text, duration):
+    """Fitness.
+
+    Args: response_text, duration.
+    """
     response_text = response_text.strip()
     length_penalty = len(response_text)
     env_penalty = get_environmental_penalty()
@@ -60,6 +68,7 @@ def fitness(response_text, duration):
     return score, response_text
 
 def run_darwin_loop():
+    """Run darwin loop (function)."""
     print("[*] Initiating Darwinistic Pruning & Genetic Optimization...")
     best_score = -99999
     best_prompt_idx = -1
