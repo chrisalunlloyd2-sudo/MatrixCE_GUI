@@ -10,9 +10,17 @@ import hashlib
 # ==============================================================================
 
 def print_epoch(epoch, range_val, description):
+    """Print epoch.
+
+    Args: epoch, range_val, description.
+    """
     print(f"\n[Singularity] Initiating Epoch {epoch}: {description} (Evolutions {range_val})")
 
 def evolve_trait(trait_name, code_file, code_content):
+    """Evolve trait.
+
+    Args: trait_name, code_file, code_content.
+    """
     print(f"  -> Evolution: Injecting {trait_name} into {code_file}...")
     with open(code_file, 'w') as f:
         f.write(code_content)
@@ -20,6 +28,7 @@ def evolve_trait(trait_name, code_file, code_content):
     print(f"  -> [PASS] {trait_name} validated.")
 
 def main():
+    """Main (function)."""
     print("=========================================================================")
     print(" EXECUTING THE 500-EVOLUTION SINGULARITY PROTOCOL ")
     print("=========================================================================")
